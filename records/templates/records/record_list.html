@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <title>我的個人記帳本</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background-color: #f4f4f9; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; background: white; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background-color: #4CAF50; color: white; }
+        .expense { color: red; }
+        .income { color: green; }
+    </style>
+</head>
+<body>
+
+    <h1>💰 我的個人記帳本</h1>
+    
+    <table>
+        <thead>
+            <tr>
+                <th>消費日期</th>
+                <th>項目名稱</th>
+                <th>類別</th>
+                <th>金額</th>
+                <th>備註</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in records %}
+            <tr>
+                <td>{{ item.date|date:"Y-m-d" }}</td>
+                <td>{{ item.title }}</td>
+                <td class="{% if item.category == 'expense' %}expense{% else %}income{% endif %}">
+                    {{ item.get_category_display }}
+                </td>
+                <td>${{ item.amount }}</td>
+                <td>{{ item.description|default:"-" }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5" style="text-align: center;">目前還沒有任何記帳紀錄喔！</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</body>
+</html>
